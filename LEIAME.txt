@@ -1,0 +1,16 @@
+CATÁLOGO ALPHA BARBER (simples)
+Pedido: o cliente adiciona produtos, o site soma o total e envia a lista pelo WhatsApp (número na linha WHATS do index.html).
+
+Arquivos: index.html (site), logo.png, favicon.png, produtos.json (cópia de segurança), pasta fotos/.
+O site lê os produtos da planilha publicada no Google Sheets; se a planilha falhar, usa o produtos.json.
+
+Trocar WhatsApp / link da planilha: abra index.html e edite as linhas WHATS e SHEET_URL (bloco CONFIGURAÇÃO).
+Planilha: colunas codigo, nome, categoria, preco, estoque, disponivel, foto. Coluna foto = nome do arquivo da pasta fotos (ex.: fotos/pag004.jpg); tem prioridade. Disponivel Não (ou estoque 0) = esgotado. Sem foto na planilha, o site tenta pelo código e, se não achar, mostra a logo.
+Foto nova: coloque o arquivo na pasta fotos/ e escreva o nome na coluna. Produto sem foto mostra a logo.
+
+=== FOTOS PELO GOOGLE DRIVE (para o Juliano) ===
+1. Suba a foto na pasta "fotos" do Drive (quadrada, fundo branco, minimo 600x600, nome sem espaco/acento).
+2. Clique direito na foto > Compartilhar > Copiar link (a pasta ja esta como "Qualquer pessoa com o link").
+3. Cole o link na coluna "foto" da planilha e coloque exibir = Sim.
+4. Atualize o site (F5). Nao precisa de deploy.
+Fotos locais (fotos/pagXXX.jpg) continuam funcionando.

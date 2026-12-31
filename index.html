@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Barber – Catálogo</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{--navy:#14367A;--red:#FF2330;--bg:#F4F6FA;--line:#DDE3EE;--text:#0E1B33;--muted:#5B6678}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--red)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:14px;padding:16px 0}
+.top img{width:72px;height:72px;border-radius:50%;background:#fff}
+.top h1{margin:0;font:900 26px/1.1 "Arial Black",Arial,sans-serif;letter-spacing:.5px}
+.top p{margin:3px 0 0;font-size:14px;opacity:.85}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+#q{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+#q:focus,.chip:focus,.btn:focus{outline:3px solid var(--red);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--text);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.meta{display:flex;justify-content:space-between;gap:10px;padding-top:8px;font-size:14px;color:var(--muted)}
+.meta label{display:flex;align-items:center;gap:6px;cursor:pointer}
+main{padding:16px 0 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.grid>*{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card.off{opacity:.65}
+.ph{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ph img.ph0{inset:27%;width:46%;height:46%;opacity:.25}
+.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.info h2{margin:0;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+.cod{font-size:12px;color:var(--muted)}
+.price{margin-top:auto;padding-top:6px;font:900 19px/1 "Arial Black",Arial,sans-serif;color:var(--navy)}
+.price small{font:600 13px system-ui,sans-serif;color:var(--muted)}
+.btn{display:block;text-align:center;margin-top:8px;padding:10px;border-radius:9px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.btn[aria-disabled=true]{background:var(--line);color:var(--muted);pointer-events:none}
+.msg{text-align:center;color:var(--muted);padding:48px 12px}
+.msg a{color:var(--navy);font-weight:700}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.act{margin-top:8px}.act .btn{margin-top:0;border:0;width:100%;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.qty{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--navy);border-radius:9px;overflow:hidden}
+.qty button{width:44px;height:40px;border:0;background:var(--navy);color:#fff;font-size:22px;cursor:pointer}.qty b{font-size:16px}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--navy);color:#fff;border-top:4px solid var(--red);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px}
+.cartbar.on{display:flex}.cartbar span{font-size:14px}.cartbar strong{display:block;font:900 18px/1.2 "Arial Black",Arial,sans-serif}
+.cartbar button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(10,20,45,.6);z-index:30;display:none}.ov.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;padding:16px;max-width:640px;margin:0 auto}
+.sheet h3{margin:0 0 10px;font:900 20px "Arial Black",Arial,sans-serif;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--muted)}
+.it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it img{width:52px;height:52px;object-fit:contain;border:1px solid var(--line);border-radius:8px;flex:none}
+.it div.n{flex:1;font-size:14px;line-height:1.3}.it .sub{display:block;font-weight:700;color:var(--navy);margin-top:2px}
+.it .qty{width:112px;flex:none}.it .qty button{width:34px;height:34px;font-size:18px}
+.tot{display:flex;justify-content:space-between;font:900 20px "Arial Black",Arial,sans-serif;color:var(--navy);padding:14px 0 6px}
+.sheet input,.sheet textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:9px;font:inherit;margin-top:8px}
+.sheet .go{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.sheet .clr{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:4px 0 0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><img src="logo.png" alt="Alpha Barber"><div><h1>ALPHA BARBER</h1><p>Catálogo de produtos para barbearia</p></div></div></header>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="Buscar produto ou código" aria-label="Buscar">
+<div class="chips" id="chips"></div>
+<div class="meta"><span id="count"></span><label><input type="checkbox" id="hide"> Ocultar esgotados</label></div>
+</div></div>
+<main class="wrap"><div class="grid" id="grid"></div><div class="msg" id="msg">Carregando catálogo…</div></main>
+<a class="wa" id="wa" target="_blank" rel="noopener">Falar no WhatsApp</a>
+<div class="cartbar" id="bar"><span>Meu pedido · <b id="bn">0</b> itens<strong id="bt"></strong></span><button type="button" id="open">Ver pedido</button></div>
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-label="Meu pedido"><h3>Meu pedido <button type="button" id="close" aria-label="Fechar">×</button></h3>
+<div id="list"></div><div class="tot"><span>Total</span><span id="tt"></span></div><p class="note" id="nt"></p>
+<input id="nome" placeholder="Seu nome (opcional)" autocomplete="name"><textarea id="obs" rows="2" placeholder="Observação (opcional)"></textarea>
+<a class="go" id="go" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><button type="button" class="clr" id="clr">Limpar pedido</button></div></div>
+<script>
+// ===== CONFIGURAÇÃO =====
+var WHATS="5519991974791"; // DDI + DDD + número, só dígitos
+var SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSGEPftNMwREUp6oADYl7qCweohqg2yrJMsMaWzbeSJZkoi_3NbFAI7ZO31dkcD6SBd01Tvp9nIlab4/pub?gid=996883291&single=true&output=csv";
+var CATMAP={"MÁQUINAS":"Máquinas","TESOURAS/NAVALHETES":"Tesouras e navalhetes","ESCOVAS - PENTES - PRESILHAS":"Escovas, pentes e presilhas","COSMÉTICOS":"Cosméticos","ACESSÓRIOS":"Acessórios","ESPANADORES E BORRIFADORES":"Espanadores e borrifadores","LÂMINAS E DESCARTÁVEIS":"Lâminas e descartáveis","CAPAS E AVENTAIS":"Capas e aventais"};
+// ========================
+var P=[],st={q:"",cat:"Todos",hide:false};
+var $=function(i){return document.getElementById(i)};
+var norm=function(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var wa=function(t){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(t)};
+$("wa").href=wa("Olá! Vim pelo catálogo da Alpha Barber.");
+
+function parseCSV(t){var rows=[],row=[],f="",q=false;
+ for(var i=0;i<t.length;i++){var c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==","){row.push(f);f=""}
+  else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);f="";rows.push(row);row=[]}
+  else f+=c}
+ if(f!==""||row.length){row.push(f);rows.push(row)}return rows}
+function num(s){s=String(s||"").replace(/[^0-9,.]/g,"");if(!s)return null;
+ if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");var n=parseFloat(s);return isNaN(n)?null:n}
+function driveId(u){var m=String(u||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*?id=|thumbnail\?[^#]*?id=)([\w-]{20,})/)||String(u||"").match(/[?&]id=([\w-]{20,})/)||String(u||"").match(/\/d\/([\w-]{20,})/);return m?m[1]:""}
+function picSrc(f){var id=driveId(f);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w700":f}
+function picFail(im){var f=im.getAttribute("data-f"),id=driveId(f),t=+im.getAttribute("data-t")||0;
+ if(id&&t===0){im.setAttribute("data-t","1");im.src="https://lh3.googleusercontent.com/d/"+id+"=w700";return}
+ im.onerror=null;im.src="logo.png";im.className="ph0"}
+function fromSheet(text,FM){var rows=parseCSV(text);if(rows.length<2)return null;
+ var h=rows[0].map(function(x){return norm(x).trim()}),ix=function(){for(var a=0;a<arguments.length;a++)for(var k=0;k<h.length;k++)if(h[k]===arguments[a]||h[k].indexOf(arguments[a])===0)return k;return -1};
+ var iF=ix("arquivo da foto","foto","imagem"),iC=ix("codigo","cod"),iN=ix("produto","nome"),iK=ix("categoria"),iP=ix("preco"),iS=ix("status"),iD=ix("disponivel"),iE=ix("estoque"),iX=ix("exibir","mostrar");
+ if(iN<0)return null;var out=[],seen={},g=function(r,i){return i>-1?(r[i]||"").trim():""};
+ rows.slice(1).forEach(function(r){var n=g(r,iN);if(!n)return;
+  var xv=norm(g(r,iX));if(xv==="nao"||xv==="n"||xv==="0"||xv==="false")return;
+  var c=g(r,iC),ck=norm(c),f=g(r,iF);
+  if(!f&&FM){var l=ck&&FM.c[ck];if(l){seen[ck]=(seen[ck]||0)+1;f=l[Math.min(seen[ck],l.length)-1]}else f=FM.n[norm(n)]||""}
+  if(!f&&c)f="fotos/"+c+".jpg";
+  var dm=f.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})/);
+  if(dm)f="https://drive.google.com/thumbnail?id="+dm[1]+"&sz=w800";
+  if(f&&!/^https?:/i.test(f)&&f.indexOf("fotos/")!==0)f="fotos/"+f;f=f.replace(/\s+/g,"");
+  var d=norm(g(r,iD)),es=g(r,iE),k=g(r,iK);
+  var off=norm(g(r,iS)).indexOf("esgot")>-1||d==="nao"||d==="n"||d==="0"||d==="false"||(es!==""&&num(es)===0);
+  out.push({c:c,n:n,k:CATMAP[k]||k,p:iP>-1?num(r[iP]):null,e:off,i:f})});
+ return out.length?out:null}
+
+function draw(){
+ var cats=["Todos"];P.forEach(function(p){if(p.k&&cats.indexOf(p.k)<0)cats.push(p.k)});
+ if(cats.indexOf(st.cat)<0)st.cat="Todos";
+ $("chips").innerHTML=cats.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===st.cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+ show();renderCart()}
+function show(){
+ var q=norm(st.q);
+ var L=P.filter(function(p){return(st.cat==="Todos"||p.k===st.cat)&&(!st.hide||!p.e)&&(!q||norm(p.n+" "+p.c).indexOf(q)>-1)});
+ $("count").textContent=L.length+" produto"+(L.length===1?"":"s");
+ $("msg").textContent=L.length?"":"Nenhum produto encontrado.";
+ $("grid").innerHTML=L.map(function(p,j){
+  var price=p.p!=null?'R$ '+p.p.toLocaleString("pt-BR",{minimumFractionDigits:2}):'<small>Consulte o valor</small>';
+  var img=p.i?'<img src="'+esc(picSrc(p.i))+'" data-f="'+esc(p.i)+'" alt="'+esc(p.n)+'" loading="lazy" referrerpolicy="no-referrer" onerror="picFail(this)">':'<img class="ph0" src="logo.png" alt="">';
+  var btn='<div class="act" data-k="'+esc(key(p))+'">'+act(p)+'</div>';
+  return '<article class="card'+(p.e?' off':'')+'"><div class="ph">'+img+(p.e?'<span class="tag">ESGOTADO</span>':'')+'</div><div class="info"><h2>'+esc(p.n)+'</h2>'+(p.c?'<span class="cod">Cód. '+esc(p.c)+'</span>':'')+'<div class="price">'+price+'</div>'+btn+'</div></article>'}).join("")}
+
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;st.cat=b.dataset.c;draw()});
+$("q").addEventListener("input",function(e){st.q=e.target.value;show()});
+$("hide").addEventListener("change",function(e){st.hide=e.target.checked;show()});
+
+
+// ===== PEDIDO (carrinho) =====
+var cart={};try{cart=JSON.parse(localStorage.getItem("alpha_pedido")||"{}")}catch(e){}
+var key=function(p){return p.c+"|"+p.n};
+var brl=function(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2})};
+function save(){try{localStorage.setItem("alpha_pedido",JSON.stringify(cart))}catch(e){}}
+function act(p){var k=key(p),q=cart[k]||0;
+ if(p.e)return '<a class="btn" aria-disabled="true">Esgotado</a>';
+ if(!q)return '<button class="btn" type="button" data-a="1" data-k="'+esc(k)+'">Adicionar ao pedido</button>';
+ return '<div class="qty"><button type="button" data-a="-1" data-k="'+esc(k)+'" aria-label="Diminuir">−</button><b>'+q+'</b><button type="button" data-a="1" data-k="'+esc(k)+'" aria-label="Aumentar">+</button></div>'}
+function items(){return P.filter(function(p){return cart[key(p)]>0&&!p.e}).map(function(p){return{p:p,q:cart[key(p)]}})}
+function totals(){var n=0,t=0,x=0;items().forEach(function(i){n+=i.q;if(i.p.p!=null)t+=i.p.p*i.q;else x++});return{n:n,t:t,x:x}}
+function msg(){var L=items(),T=totals(),nome=$("nome").value.trim(),obs=$("obs").value.trim();
+ var s="*Pedido – Alpha Barber*\n"+(nome?"Cliente: "+nome+"\n":"")+"\n";
+ L.forEach(function(i){var p=i.p;s+=i.q+"x "+p.n+(p.c?" (cód. "+p.c+")":"")+" – "+(p.p!=null?brl(p.p)+" un. = "+brl(p.p*i.q):"consultar valor")+"\n"});
+ s+="\n*Total: "+brl(T.t)+"*"+(T.x?"\n(+ "+T.x+" item(ns) com valor a consultar)":"")+(obs?"\n\nObs: "+obs:"");return s}
+function renderCart(){var L=items(),T=totals();
+ $("bar").classList.toggle("on",T.n>0);$("wa").style.display=T.n>0?"none":"";
+ $("bn").textContent=T.n;$("bt").textContent=brl(T.t)+(T.x?" + a consultar":"");
+ $("list").innerHTML=L.map(function(i){var p=i.p,k=esc(key(p));
+  return '<div class="it"><img src="'+esc(p.i?picSrc(p.i):"logo.png")+'" data-f="'+esc(p.i||"")+'" alt="" referrerpolicy="no-referrer" onerror="picFail(this)"><div class="n">'+esc(p.n)+(p.c?'<br><small class="cod">Cód. '+esc(p.c)+'</small>':'')+'<span class="sub">'+(p.p!=null?brl(p.p*i.q):'Consultar valor')+'</span></div><div class="qty"><button type="button" data-a="-1" data-k="'+k+'" aria-label="Diminuir">−</button><b>'+i.q+'</b><button type="button" data-a="1" data-k="'+k+'" aria-label="Aumentar">+</button></div></div>'}).join("");
+ $("tt").textContent=brl(T.t);$("nt").textContent=T.x?"Itens sem preço serão informados pela loja.":"";
+ $("go").href=T.n?wa(msg()):"#";
+ if(!T.n)$("ov").classList.remove("on")}
+function change(k,d){var q=(cart[k]||0)+d;if(q>0)cart[k]=Math.min(q,99);else delete cart[k];save();
+ document.querySelectorAll(".act").forEach(function(a){if(a.dataset.k===k){var p=P.filter(function(x){return key(x)===k})[0];if(p)a.innerHTML=act(p)}});renderCart()}
+function tap(e){var b=e.target.closest("[data-a]");if(b)change(b.dataset.k,+b.dataset.a)}
+$("grid").addEventListener("click",tap);$("list").addEventListener("click",tap);
+$("open").addEventListener("click",function(){$("ov").classList.add("on")});
+$("close").addEventListener("click",function(){$("ov").classList.remove("on")});
+$("ov").addEventListener("click",function(e){if(e.target===$("ov"))$("ov").classList.remove("on")});
+$("clr").addEventListener("click",function(){if(confirm("Limpar todo o pedido?")){cart={};save();show();renderCart()}});
+$("nome").addEventListener("input",renderCart);$("obs").addEventListener("input",renderCart);
+function fail(){$("msg").innerHTML='Não foi possível carregar o catálogo agora. <a href="'+wa("Olá! Gostaria de ver o catálogo.")+'">Fale conosco no WhatsApp</a>.'}
+function backup(){fetch("produtos.json").then(function(r){return r.json()}).then(function(d){d.forEach(function(p){p.k=CATMAP[p.k]||p.k});P=d;draw()}).catch(fail)}
+Promise.all([fetch(SHEET_URL+"&t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}),fetch("fotos.json").then(function(r){return r.json()}).catch(function(){return null})])
+ .then(function(a){var d=fromSheet(a[0],a[1]);if(!d)throw 0;P=d;draw()}).catch(backup);
+</script>
+</body>
+</html>
